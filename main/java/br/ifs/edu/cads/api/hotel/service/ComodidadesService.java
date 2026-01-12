@@ -46,16 +46,15 @@ public class ComodidadesService {
     }
 
     public Comodidades fromDTO(ComodidadesDTO comodidadesDTO){
-        Comodidades comodidade = new Comodidades(comodidadesDTO.id(), comodidadesDTO.nome(), comodidadesDTO.descricao());
 
-        return comodidade;
+        return new Comodidades(comodidadesDTO.id(), comodidadesDTO.nome(), comodidadesDTO.descricao());
     }
 
     public ComodidadesDTO criar(ComodidadesDTO comodidadesDTO){
         if (comodidadesDTO.id() != null && comodidadesRepository.existsById(comodidadesDTO.id())){
             throw new RegraDeNegocioException("Comodidade já existe!");
         }
-        if (comodidadesDTO.nome() != null || !comodidadesDTO.nome().isBlank() && comodidadesRepository.existsByNome(comodidadesDTO.nome())){
+        if (comodidadesDTO.nome() != null && !comodidadesDTO.nome().isBlank() && comodidadesRepository.existsByNome(comodidadesDTO.nome())){
             throw new RegraDeNegocioException("Comodidade ja éxiste!");
         }
 
@@ -73,10 +72,10 @@ public class ComodidadesService {
         if (nova.getId() != null && !comodidadesRepository.existsById(nova.getId())){
             comodidade.setId(nova.getId());
         }
-        if (nova.getNome() != null || !nova.getNome().isBlank() && !comodidadesRepository.existsByNome(nova.getNome())){
+        if (nova.getNome() != null && !nova.getNome().isBlank() && !comodidadesRepository.existsByNome(nova.getNome())){
             comodidade.setNome(nova.getNome());
         }
-        if (nova.getDescricao() != null || !nova.getDescricao().isBlank()){
+        if (nova.getDescricao() != null && !nova.getDescricao().isBlank()){
             comodidade.setDescricao(nova.getDescricao());
         }
 

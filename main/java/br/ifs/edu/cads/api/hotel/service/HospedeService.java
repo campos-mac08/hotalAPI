@@ -89,17 +89,39 @@ public class HospedeService {
         Hospede h = hospedeRepository.findById(id)
                 .orElseThrow(()-> new RecursoNaoEncontradoException("Hospede não encontrado!"));
 
-        if (hDTO.id() != null && !hospedeRepository.existsById(hDTO.id())){
-            h.setHospedeId(hDTO.id());
+        Hospede novo = fromDTO(hDTO);
+
+        if (novo.getHospedeId() != null && !hospedeRepository.existsById(novo.getHospedeId())){
+            h.setHospedeId(novo.getHospedeId());
         }
 
-        if (hDTO.nome() != null && !hDTO.nome().isBlank()){
-            h.setNome(hDTO.nome());
+        if (novo.getNome() != null && novo.getNome().isBlank()){
+            h.setNome(novo.getNome());
         }
 
-        if (hDTO.cpf() != null && !hospedeRepository.existsByCpf(hDTO.cpf())){
+        if (novo.getCpf() != null && !hospedeRepository.existsByCpf(novo.getCpf())){
             h.setCpf(hDTO.cpf());
         }
+
+        if (novo.getDataNascimento() != null){
+            h.setDataNascimento(novo.getDataNascimento());
+        }
+
+        if (novo.getTelefone() != null && hospedeRepository.existsByTelefone(novo.getTelefone())){
+            h.setTelefone(novo.getTelefone());
+        }
+
+        if (novo.getCidade() != null){
+            h.setCidade(novo.getCidade());
+        }
+
+        if (novo.getEstado() != null){
+            h.setEstado(novo.getEstado());
+        }
+
+        h.setUsuario(novo.getUsuario());
+        hospedeRepository.save(h);
+        return toDTO(h);
     }
 
 }

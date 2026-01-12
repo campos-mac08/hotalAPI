@@ -21,8 +21,8 @@ public class Hospede extends Pessoa {
     @JoinColumn(name = "estado")
     private Estado estado;
 
-    @OneToOne(optional = true, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    @JoinColumn(name = "usuario_id", nullable = true, unique = true)
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @JoinColumn(name = "usuario_id", unique = true)
     private Usuario usuario;
 
     public Hospede() {

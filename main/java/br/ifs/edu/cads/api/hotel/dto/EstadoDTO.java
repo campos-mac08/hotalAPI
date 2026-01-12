@@ -9,6 +9,6 @@ public record EstadoDTO (
         String sigla,
 
         @NotBlank(message = "O nome do estado é obrigatório!")
-        @Size(max = 150, message = "O nome do estado não pode exceder 150 caracteres!")
+        @Size(max = 30, message = "O nome do estado não pode exceder 30 caracteres!")
         String nome
 ){}

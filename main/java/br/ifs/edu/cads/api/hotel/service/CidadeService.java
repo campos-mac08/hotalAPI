@@ -34,15 +34,17 @@ public class CidadeService {
 
         return toDTO(cidade);
     }
-    public CidadeDTO buscarPorNome(String nome){
-        Cidade cidade = cidadeRepository.findByNome(nome)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Cidade não encontrada: " + nome));
+    public List<CidadeDTO> buscarPorNome(String nome){
 
-        return toDTO(cidade);
+        return cidadeRepository.findByNome(nome)
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
     public List<CidadeDTO> listarTodos(){
         return cidadeRepository.findAll().stream().map(this::toDTO).toList();
     }
+
     public List<CidadeDTO> listarPorEstado(String sigla){
         Estado estado = estadoRepository.findById(sigla)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + sigla));
@@ -58,26 +60,23 @@ public class CidadeService {
         cidade.setNome(cidadeDTO.nome());
 
         if (cidadeDTO.sigla() != null) {
-           Estado estado = estadoRepository.findById(cidadeDTO.sigla())
-                   .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + cidadeDTO.sigla()));
+            Estado estado = estadoRepository.findById(cidadeDTO.sigla())
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + cidadeDTO.sigla()));
 
-           cidade.setEstado(estado);
+            cidade.setEstado(estado);
         }
         return cidade;
     }
     @Transactional
-    public CidadeDTO criar(CidadeDTO cidadeDTO){
-        if (cidadeDTO.id() != null && cidadeRepository.existsById(cidadeDTO.id())){
+    public CidadeDTO criar(CidadeDTO cidadeDTO) {
+        if (cidadeDTO.id() != null && cidadeRepository.existsById(cidadeDTO.id())) {
             throw new RegraDeNegocioException("Id já existe: " + cidadeDTO.id());
         }
-        Estado estado = estadoRepository.findById(cidadeDTO.sigla())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + cidadeDTO.sigla()));
-
-        if (cidadeRepository.existsByNomeAndEstado(cidadeDTO.nome(), estado)){
-            throw new RegraDeNegocioException("Cidade já existe: " + cidadeDTO.nome()+ "/" + cidadeDTO.sigla());
+        if (estadoRepository.existsById(cidadeDTO.sigla()) && cidadeRepository.existsByNomeAndSigla(cidadeDTO.nome(), cidadeDTO.sigla())) {
+            throw new RegraDeNegocioException("Cidade já existe: " + cidadeDTO.nome() + "/" + cidadeDTO.sigla());
         }
+
         Cidade cidade = fromDTO(cidadeDTO);
-        cidade.setEstado(estado);
         cidadeRepository.save(cidade);
         return toDTO(cidade);
     }
@@ -86,15 +85,15 @@ public class CidadeService {
         Cidade cidadeAtual = cidadeRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Cidade não encontrada com ID: " + id));
 
-        Cidade cidade = fromDTO(cidadeDTO);
-        if (cidade.getId() != null && !cidadeRepository.existsById(cidade.getId())){
-            cidadeAtual.setId(cidade.getId());
+        Cidade nova = fromDTO(cidadeDTO);
+        if (nova.getId() != null && !cidadeRepository.existsById(nova.getId())){
+            cidadeAtual.setId(nova.getId());
         }
-        if (cidade.getNome() != null && !cidade.getNome().isBlank()){
-            cidadeAtual.setNome(cidade.getNome());
+        if (nova.getNome() != null && !nova.getNome().isBlank()){
+            cidadeAtual.setNome(nova.getNome());
         }
-        if (cidade.getEstado() != null){
-            cidadeAtual.setEstado(cidade.getEstado());
+        if (nova.getEstado() != null){
+            cidadeAtual.setEstado(nova.getEstado());
         }
         cidadeRepository.save(cidadeAtual);
         return toDTO(cidadeAtual);

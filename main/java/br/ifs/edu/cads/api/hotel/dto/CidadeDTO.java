@@ -9,7 +9,7 @@ public record CidadeDTO(
     Long id,
 
     @NotBlank(message = "O nome da cidade é obrigatório!")
-    @Size(max = 150, message = "O nome da cidade não pode exceder 150 caracteres!")
+    @Size(max = 50, message = "O nome da cidade não pode exceder 50 caracteres!")
     String nome,
 
     String sigla

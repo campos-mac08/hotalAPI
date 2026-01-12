@@ -10,14 +10,17 @@ import java.util.List;
 public class Estado {
 
     @Id
-    @Column(name = "sigla", nullable = false, length = 2)
+    @Column(name = "UF", nullable = false, length = 2)
     private String sigla;
 
     @Column(name = "nome", nullable = false, length = 30)
     private String nome;
 
-    @OneToMany( mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
+    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
     private List<Cidade> cidades = new ArrayList<>();
+
+    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST}, orphanRemoval = false)
+    private Hospede hospede;
 
     public Estado() {}
 

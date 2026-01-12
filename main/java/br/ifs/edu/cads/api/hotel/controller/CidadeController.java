@@ -29,9 +29,9 @@ public class CidadeController {
     }
 
     @GetMapping("/{nome}")
-    public ResponseEntity<CidadeDTO> buscarPorNome(@PathVariable String nome){
-        CidadeDTO cidadeDTO = cidadeService.buscarPorNome(nome);
-        return ResponseEntity.ok(cidadeDTO);
+    public ResponseEntity<List<CidadeDTO>> buscarPorNome(@PathVariable String nome){
+        List<CidadeDTO> cidadesDTO = cidadeService.buscarPorNome(nome);
+        return ResponseEntity.ok(cidadesDTO);
     }
 
     @GetMapping

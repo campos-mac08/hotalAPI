@@ -23,7 +23,7 @@ public class ReservaController {
         this.reservaService = reservaService;
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{hospedeId}")
     public ResponseEntity<ReservaDTO> buscarPorId(@PathVariable Long id){
         ReservaDTO reservaDTO = reservaService.buscarPorId(id);
 

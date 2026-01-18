@@ -37,7 +37,7 @@ public class HospedeService {
         return new HospedeDTO(h.getHospedeId(), h.getNome(), h.getCpf(), h.getDataNascimento(), h.getTelefone(), cidadeId, sigla, usuarioId);
     }
 
-    public HospedeDTO bucarPorId(Long id){
+    public HospedeDTO buscarPorId(Long id){
         Hospede h = hospedeRepository.findById(id)
                 .orElseThrow(()-> new RecursoNaoEncontradoException("Hospede não encontrado!"));
 
@@ -51,8 +51,8 @@ public class HospedeService {
         return toDTO(h);
     }
 
-    public HospedeDTO buscarPorUsuario(Usuario usuario){
-        Hospede h = hospedeRepository.findByUsuario(usuario)
+    public HospedeDTO buscarPorUsuarioId(Long usuarioId){
+        Hospede h = hospedeRepository.findByUsuarioId(usuarioId)
                 .orElseThrow(()-> new RecursoNaoEncontradoException("Usuário não encontrado!"));
 
         return toDTO(h);
@@ -68,14 +68,16 @@ public class HospedeService {
         Usuario u = usuarioRepository.findById(hDTO.usuarioId())
                 .orElse(null);
 
-        Hospede h = new Hospede(hDTO.nome(), hDTO.cpf(), hDTO.dataNascimento(), hDTO.telefone(), hDTO.id(), c, e, u);
+        Hospede h = new Hospede(hDTO.nome(), hDTO.cpf(), hDTO.dataNascimento(), hDTO.telefone(), hDTO.hospedeId(), c, e);
+
+        h.setUsuario(u);
 
         return h;
     }
 
     @Transactional
-    public HospedeDTO criar(HospedeDTO hDTO){
-        if (hospedeRepository.existsById(hDTO.id())){
+    public HospedeDTO cadastrar(HospedeDTO hDTO){
+        if (hospedeRepository.existsById(hDTO.hospedeId())){
             throw new RegraDeNegocioException("Hospede já cadastrado!");
         }
 
@@ -88,18 +90,51 @@ public class HospedeService {
     public HospedeDTO atualizar(Long id, HospedeDTO hDTO){
         Hospede h = hospedeRepository.findById(id)
                 .orElseThrow(()-> new RecursoNaoEncontradoException("Hospede não encontrado!"));
+        Cidade c = cidadeRepository.findById(hDTO.cidadeId())
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Cidade não encontrada!"));
+        Estado e = estadoRepository.findById(hDTO.sigla())
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Estado não encontrado!"));
+        Usuario u = usuarioRepository.findById(hDTO.usuarioId())
+                .orElse(null);
 
-        if (hDTO.id() != null && !hospedeRepository.existsById(hDTO.id())){
-            h.setHospedeId(hDTO.id());
+        if (hDTO.hospedeId() != null && !hospedeRepository.existsById(hDTO.hospedeId())){
+            h.setHospedeId(hDTO.hospedeId());
         }
-
         if (hDTO.nome() != null && !hDTO.nome().isBlank()){
             h.setNome(hDTO.nome());
         }
+        if (hDTO.cpf() != null && !h.getCpf().equals(hDTO.cpf())){
+            if (hospedeRepository.existsByCpf(hDTO.cpf())){
+                throw new RegraDeNegocioException("CPF já cadastrado!");
+            }
 
-        if (hDTO.cpf() != null && !hospedeRepository.existsByCpf(hDTO.cpf())){
             h.setCpf(hDTO.cpf());
         }
+        if (hDTO.dataNascimento() != null){
+            h.setDataNascimento(hDTO.dataNascimento());
+        }
+        if (hDTO.telefone() != null && !hDTO.telefone().isBlank() && !h.getTelefone().equals(hDTO.telefone())){
+            if (hospedeRepository.existsByTelefone(hDTO.telefone())){
+                throw new RegraDeNegocioException("Telefone já cadastrado!");
+            }
+
+            h.setTelefone(hDTO.telefone());
+        }
+
+        h.setCidade(c);
+        h.setEstado(e);
+        h.setUsuario(u);
+        hospedeRepository.save(h);
+
+        return toDTO(h);
+    }
+    @Transactional
+    public void deletar(Long id){
+        if (!hospedeRepository.existsById(id)){
+            throw new RecursoNaoEncontradoException("Hospede não encontrado!");
+        }
+
+        hospedeRepository.deleteById(id);
     }
 
 }

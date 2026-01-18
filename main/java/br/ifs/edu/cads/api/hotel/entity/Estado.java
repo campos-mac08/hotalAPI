@@ -2,8 +2,6 @@ package br.ifs.edu.cads.api.hotel.entity;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "Estados")
@@ -16,10 +14,10 @@ public class Estado {
     @Column(name = "nome", nullable = false, length = 30)
     private String nome;
 
-    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
-    private List<Cidade> cidades = new ArrayList<>();
+    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private Cidade cidade;
 
-    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST}, orphanRemoval = false)
+    @OneToMany(mappedBy = "estado", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     private Hospede hospede;
 
     public Estado() {}

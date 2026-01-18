@@ -84,17 +84,17 @@ public class CidadeService {
     public CidadeDTO atualizar(Long id, CidadeDTO cidadeDTO){
         Cidade cidadeAtual = cidadeRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Cidade não encontrada com ID: " + id));
+        Estado estado = estadoRepository.findById(cidadeDTO.sigla())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + cidadeDTO.sigla()));
 
-        Cidade nova = fromDTO(cidadeDTO);
-        if (nova.getId() != null && !cidadeRepository.existsById(nova.getId())){
-            cidadeAtual.setId(nova.getId());
+        if (cidadeDTO.id() != null && !cidadeRepository.existsById(cidadeDTO.id())){
+            cidadeAtual.setId(cidadeDTO.id());
         }
-        if (nova.getNome() != null && !nova.getNome().isBlank()){
-            cidadeAtual.setNome(nova.getNome());
+        if (cidadeDTO.nome() != null && !cidadeDTO.nome().isBlank()){
+            cidadeAtual.setNome(cidadeDTO.nome());
         }
-        if (nova.getEstado() != null){
-            cidadeAtual.setEstado(nova.getEstado());
-        }
+
+        cidadeAtual.setEstado(estado);
         cidadeRepository.save(cidadeAtual);
         return toDTO(cidadeAtual);
     }

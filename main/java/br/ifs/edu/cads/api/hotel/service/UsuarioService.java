@@ -107,11 +107,11 @@ public class UsuarioService {
 
         switch (u.getPapel()) {
 
-            case HOSPEDE -> usuarioRepository.deleteByUsuario(u);
+            case HOSPEDE -> usuarioRepository.deleteById(id);
 
             case GERENTE, RECEPCIONISTA -> {
                 if (!u.isAtivo()) {
-                    usuarioRepository.deleteByUsuario(u);
+                    usuarioRepository.deleteById(id);
                 } else {
                     u.setAtivo(false);
                 }

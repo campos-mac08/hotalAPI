@@ -11,7 +11,6 @@ import br.ifs.edu.cads.api.hotel.repository.ReservaRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -44,7 +43,7 @@ public class CancelamentoService {
         Cancelamento cancelamento = new Cancelamento();
         cancelamento.setId(cancelamentoDTO.id());
         cancelamento.setMotivo(cancelamentoDTO.motivo());
-        cancelamento.setDataCancelamento(LocalDate.now());
+        cancelamento.setDataCancelamento(cancelamentoDTO.dataCancelamento());
 
         if (cancelamentoDTO.reservaId() != null){
             Reserva reserva = reservaRepository.findById(cancelamentoDTO.reservaId())
@@ -61,11 +60,10 @@ public class CancelamentoService {
     }
 
     @Transactional
-    public void cancelarReserva (CancelamentoDTO cancelamentoDTO){
-        if (cancelamentoDTO.reservaId() != null && !reservaRepository.existsById(cancelamentoDTO.reservaId())){
-            throw new RegraDeNegocioException("Reserva não encontrada!");
-        }
-        Cancelamento cancelamento = fromDTO(cancelamentoDTO);
-        cancelamentoRepository.save(cancelamento);
+    public CancelamentoDTO cancelarReserva (CancelamentoDTO cDTO) {
+        Cancelamento c = fromDTO(cDTO);
+        cancelamentoRepository.save(c);
+
+        return toDTO(c);
     }
 }

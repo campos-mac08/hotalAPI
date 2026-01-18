@@ -46,16 +46,15 @@ public class ComodidadesService {
     }
 
     public Comodidades fromDTO(ComodidadesDTO comodidadesDTO){
-        Comodidades comodidade = new Comodidades(comodidadesDTO.id(), comodidadesDTO.nome(), comodidadesDTO.descricao());
+        return new Comodidades(comodidadesDTO.id(), comodidadesDTO.nome(), comodidadesDTO.descricao());
 
-        return comodidade;
     }
 
     public ComodidadesDTO criar(ComodidadesDTO comodidadesDTO){
         if (comodidadesDTO.id() != null && comodidadesRepository.existsById(comodidadesDTO.id())){
             throw new RegraDeNegocioException("Comodidade já existe!");
         }
-        if (comodidadesDTO.nome() != null || !comodidadesDTO.nome().isBlank() && comodidadesRepository.existsByNome(comodidadesDTO.nome())){
+        if (comodidadesDTO.nome() != null && !comodidadesDTO.nome().isBlank() && comodidadesRepository.existsByNome(comodidadesDTO.nome())){
             throw new RegraDeNegocioException("Comodidade ja éxiste!");
         }
 
@@ -69,15 +68,14 @@ public class ComodidadesService {
         Comodidades comodidade = comodidadesRepository.findById(id)
                 .orElseThrow(()-> new RecursoNaoEncontradoException("Comodidade não encontrada!"));
 
-        Comodidades nova = fromDTO(comodidadesDTO);
-        if (nova.getId() != null && !comodidadesRepository.existsById(nova.getId())){
-            comodidade.setId(nova.getId());
+        if (comodidadesDTO.id() != null && !comodidadesRepository.existsById(comodidadesDTO.id())){
+            comodidade.setId(comodidadesDTO.id());
         }
-        if (nova.getNome() != null || !nova.getNome().isBlank() && !comodidadesRepository.existsByNome(nova.getNome())){
-            comodidade.setNome(nova.getNome());
+        if (comodidadesDTO.nome() != null && !comodidadesDTO.nome().isBlank() && !comodidadesRepository.existsByNome(comodidadesDTO.nome())){
+            comodidade.setNome(comodidadesDTO.nome());
         }
-        if (nova.getDescricao() != null || !nova.getDescricao().isBlank()){
-            comodidade.setDescricao(nova.getDescricao());
+        if (comodidadesDTO.descricao() != null && !comodidadesDTO.descricao().isBlank()){
+            comodidade.setDescricao(comodidadesDTO.descricao());
         }
 
         comodidadesRepository.save(comodidade);

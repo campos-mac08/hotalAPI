@@ -1,6 +1,5 @@
 package br.ifs.edu.cads.api.hotel.entity;
 
-import br.ifs.edu.cads.api.hotel.enumeration.PapelUsuario;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -21,19 +20,18 @@ public class Hospede extends Pessoa {
     @JoinColumn(name = "estado")
     private Estado estado;
 
-    @OneToOne(optional = true, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    @JoinColumn(name = "usuario_id", nullable = true, unique = true)
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @JoinColumn(name = "usuario_id", unique = true)
     private Usuario usuario;
 
     public Hospede() {
     }
 
-    public Hospede(String nome, String cpf, LocalDate dataNascimento, String telefone, Long hospedeId, Cidade cidade, Estado estado, Usuario usuario) {
+    public Hospede(String nome, String cpf, LocalDate dataNascimento, String telefone, Long hospedeId, Cidade cidade, Estado estado) {
         super(nome, cpf, dataNascimento, telefone);
         this.hospedeId = hospedeId;
         this.cidade = cidade;
         this.estado = estado;
-        this.usuario = usuario;
     }
 
     public Long getHospedeId() {
@@ -65,15 +63,6 @@ public class Hospede extends Pessoa {
     }
 
     public void setUsuario(Usuario usuario) {
-        if (usuario == null){
-            this.usuario = null;
-            return;
-        }
-
-        if (usuario.getPapel() != PapelUsuario.HOSPEDE){
-            throw new IllegalArgumentException("Usuário não é do tipo HOSPEDE!");
-        }
-
         this.usuario = usuario;
     }
 
@@ -97,7 +86,7 @@ public class Hospede extends Pessoa {
     public String toString() {
         return "Hospede{" +
                 super.toString() +
-                "hospede id=" + hospedeId +
+                "hospede hospedeId=" + hospedeId +
                 ", cidade=" + cidade.getNome() +
                 ", estado=" + estado.getSigla() +
                 ", usuario=" + (usuario != null ? usuario.getId() : "Sem usuário") +

@@ -89,7 +89,7 @@ public class Quarto {
     @Override
     public String toString() {
         return "Quarto{" +
-                "id=" + id +
+                "hospedeId=" + id +
                 ", numBloco=" + numBloco +
                 ", numAndar=" + numAndar +
                 ", categoria=" + categoria +

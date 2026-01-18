@@ -22,7 +22,7 @@ public class ComodidadesController {
         this.comodidadesService = comodidadesService;
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{hospedeId}")
     public ResponseEntity<ComodidadesDTO> buscarPorId(@PathVariable Long id){
         ComodidadesDTO comodidadesDTO = comodidadesService.buscarPorId(id);
         return ResponseEntity.ok(comodidadesDTO);
@@ -53,13 +53,13 @@ public class ComodidadesController {
         return ResponseEntity.created(location).body(comodidadeCriada);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{hospedeId}")
     public ResponseEntity<ComodidadesDTO> atualizar(@PathVariable Long id, @RequestBody ComodidadesDTO comodidadesDTO){
         comodidadesDTO = comodidadesService.atualizar(id, comodidadesDTO);
         return ResponseEntity.ok(comodidadesDTO);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{hospedeId}")
     public ResponseEntity<ComodidadesDTO> deletar(@PathVariable Long id){
         comodidadesService.deletar(id);
         return ResponseEntity.noContent().build();

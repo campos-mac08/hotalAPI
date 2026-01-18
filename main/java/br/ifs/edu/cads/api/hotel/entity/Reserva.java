@@ -26,8 +26,8 @@ public class Reserva {
     @JoinColumn(name = "hospede_id")
     private Hospede hospede;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = true)
-    @JoinColumn(name = "funcionario_id", nullable = true)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "funcionario_id")
     private Funcionario funcionario;
 
     @Column(name = "data_entrada")
@@ -57,16 +57,14 @@ public class Reserva {
     public Reserva() {
     }
 
-    public Reserva(Long id, LocalDate dataInicio, LocalDate dataFim, float valorDiaria, Set<Quarto> reservaQuarto, Hospede hospede, FormaPagamento pagamento) {
+    public Reserva(Long id, LocalDate dataInicio, LocalDate dataFim, Set<Quarto> reservaQuarto, Hospede hospede, FormaPagamento pagamento) {
         this.id = id;
         this.dataInicio = dataInicio;
         this.dataFim = dataFim;
-        this.valorDiaria = valorDiaria;
         this.reservaQuarto = reservaQuarto;
         this.hospede = hospede;
         this.pagamento = pagamento;
         this.status = StatusReserva.RESERVADO;
-        this.funcionario = null;
     }
 
     public Long getId() {
@@ -164,8 +162,7 @@ public class Reserva {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Reserva)) return false;
-        Reserva reserva = (Reserva) o;
+        if (!(o instanceof Reserva reserva)) return false;
         return id != null && id.equals(reserva.id);
     }
 

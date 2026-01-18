@@ -91,7 +91,7 @@ public class Usuario {
     @Override
     public String toString() {
         return "Usuario{" +
-                "id=" + id +
+                "hospedeId=" + id +
                 ", email='" + email + '\'' +
                 ", papel=" + papel +
                 ", ativo=" + ativo +

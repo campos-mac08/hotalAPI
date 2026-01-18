@@ -16,7 +16,7 @@ public class Cidade {
     @JoinColumn(name = "estado")
     private Estado estado;
 
-    @OneToMany(mappedBy = "cidade", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST}, orphanRemoval = false)
+    @OneToMany(mappedBy = "cidade", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
     private Hospede hospede;
 
     public Cidade() {}
@@ -66,7 +66,7 @@ public class Cidade {
     @Override
     public String toString() {
         return "Cidade{" +
-                "id=" + id +
+                "hospedeId=" + id +
                 ", nome='" + nome + '\'' +
                 ", estado=" + estado +
                 '}';

@@ -97,7 +97,7 @@ public class Funcionario extends Pessoa {
     public String toString() {
         return "Funcionario{"
                 + super.toString()+
-                "funcionario id=" + funcId +
+                "funcionario hospedeId=" + funcId +
                 ", data de admissao=" + dataAdmissao +
                 ", data de demissao=" + dataDemissao +
                 ", data de romocao=" + dataPromocao +

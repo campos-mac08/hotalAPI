@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public record HospedeDTO (
 
-        Long id,
+        Long hospedeId,
 
         String nome,
 

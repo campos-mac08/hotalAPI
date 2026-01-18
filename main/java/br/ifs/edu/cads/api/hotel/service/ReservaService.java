@@ -36,12 +36,12 @@ public class ReservaService {
     }
 
     public ReservaDTO toDTO(Reserva reserva){
-        Long hospedeId = reserva.getHospede() != null ? reserva.getHospede().getId() : null;
+        Long hospedeId = reserva.getHospede() != null ? reserva.getHospede().getHospedeId() : null;
         List<Long> quartosIds = reserva.getReservaQuarto()
                 .stream()
                 .map(Quarto::getId)
                 .toList();
-        Long funcionarioId = reserva.getFuncionario() != null ? reserva.getFuncionario().getId() : null;
+        Long funcionarioId = reserva.getFuncionario() != null ? reserva.getFuncionario().getFuncId() : null;
 
         return new ReservaDTO(reserva.getId(), quartosIds, hospedeId, funcionarioId ,reserva.getDataInicio(),reserva.getDataFim(), reserva.getPagamento());
     }
@@ -94,7 +94,9 @@ public class ReservaService {
                     .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
         }
 
-        Reserva reserva = new Reserva(reservaDTO.id(), reservaDTO.dataInicio(), reservaDTO.dataFim(), valorDiaria, quartos, hospede,reservaDTO.pagamento());
+        Reserva reserva = new Reserva(reservaDTO.id(), reservaDTO.dataInicio(), reservaDTO.dataFim(), quartos, hospede,reservaDTO.pagamento());
+        reserva.setFuncionario(funcionario);
+
         return reserva;
     }
     @Transactional

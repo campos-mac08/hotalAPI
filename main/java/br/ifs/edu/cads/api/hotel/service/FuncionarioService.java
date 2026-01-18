@@ -33,7 +33,7 @@ public class FuncionarioService {
 
     public FuncionarioDTO buscarPorId(Long id){
         Funcionario f = funcionarioRepository.findById(id)
-                .orElseThrow(()-> new RecursoNaoEncontradoException("id não encontrado!"));
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
 
         return toDTO(f);
     }
@@ -90,9 +90,8 @@ public class FuncionarioService {
 
         return new Funcionario(fDTO.nome(), fDTO.cpf(), fDTO.dataNascimento(), fDTO.telefone(), fDTO.id(), fDTO.dataAdmissao(), fDTO.dataDemissao(), fDTO.dataPromocao(), usuario);
     }
-
     @Transactional
-    public FuncionarioDTO cadastrarGerente(FuncionarioDTO fDTO){
+    public FuncionarioDTO cadastrar(FuncionarioDTO fDTO, PapelUsuario papel){
         if (fDTO.id() != null && funcionarioRepository.existsById(fDTO.id())){
             throw new RegraDeNegocioException("Funcionário já existente!");
         }
@@ -100,7 +99,7 @@ public class FuncionarioService {
         Funcionario f = fromDTO(fDTO);
 
         Usuario u = f.getUsuario();
-        u.setPapel(PapelUsuario.GERENTE);
+        u.setPapel(papel);
         u.setAtivo(true);
         usuarioRepository.save(u);
 
@@ -108,5 +107,85 @@ public class FuncionarioService {
         funcionarioRepository.save(f);
 
         return toDTO(f);
+    }
+    @Transactional
+    public FuncionarioDTO promover(Long id){
+        Funcionario f = funcionarioRepository.findById(id)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
+
+        if (!f.getUsuario().isAtivo()){
+            throw new RegraDeNegocioException("Funcionário não está ativo!");
+        }
+        if (!f.getUsuario().getPapel().equals(PapelUsuario.RECEPCIONISTA)) {
+            throw new RegraDeNegocioException("Somente os recepcionistas podem ser promovidos!");
+        }
+        f.getUsuario().setPapel(PapelUsuario.GERENTE);
+        f.setDataPromocao(LocalDate.now());
+        funcionarioRepository.save(f);
+
+        return toDTO(f);
+    }
+    @Transactional
+    public FuncionarioDTO atualizar(Long id, FuncionarioDTO fDTO){
+        Funcionario f = funcionarioRepository.findById(id)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
+
+        if (fDTO.id() != null && !funcionarioRepository.existsById(fDTO.id())){
+            f.setFuncId(fDTO.id());
+        }
+        if (fDTO.nome() != null && !fDTO.nome().isBlank()){
+            f.setNome(fDTO.nome());
+        }
+        if (fDTO.cpf() != null && !fDTO.cpf().isBlank() && !funcionarioRepository.existsByCpf(fDTO.cpf())){
+            f.setCpf(fDTO.cpf());
+        }
+        if (fDTO.dataNascimento() != null){
+            f.setDataNascimento(fDTO.dataNascimento());
+        }
+        if (fDTO.telefone() != null && !fDTO.telefone().isBlank() && !funcionarioRepository.existsBytelefone(fDTO.telefone())){
+            f.setTelefone(fDTO.telefone());
+        }
+        if (fDTO.dataAdmissao() != null){
+            f.setDataAdmissao(fDTO.dataAdmissao());
+        }
+        if (fDTO.dataDemissao() != null){
+            f.setDataDemissao(fDTO.dataDemissao());
+        }
+        if (fDTO.dataPromocao() != null){
+            f.setDataPromocao(fDTO.dataPromocao());
+        }
+        if (fDTO.usuarioId() != null && !usuarioRepository.existsById(fDTO.usuarioId())){
+            f.getUsuario().setId(fDTO.usuarioId());
+        }
+
+        funcionarioRepository.save(f);
+        return toDTO(f);
+    }
+
+    @Transactional
+    public FuncionarioDTO demitir(Long id){
+        Funcionario f = funcionarioRepository.findById(id)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
+
+        if (!f.getUsuario().isAtivo()){
+            throw new RegraDeNegocioException("Funcionário já foi demitído!");
+        }
+
+        f.getUsuario().setAtivo(false);
+        f.setDataDemissao(LocalDate.now());
+        funcionarioRepository.save(f);
+
+        return toDTO(f);
+    }
+    @Transactional
+    public void deletar(Long id){
+        Funcionario f = funcionarioRepository.findById(id)
+                .orElseThrow(()-> new RecursoNaoEncontradoException("Funcionário não encontrado!"));
+
+        if (f.getUsuario().isAtivo() && f.getDataDemissao() == null){
+            throw new RegraDeNegocioException("Funcionário ativo!");
+        }
+
+        funcionarioRepository.deleteById(id);
     }
 }

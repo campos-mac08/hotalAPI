@@ -22,7 +22,7 @@ public class CidadeController {
         this.cidadeService = cidadeService;
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{hospedeId}")
     public ResponseEntity<CidadeDTO> buscarPorId(@PathVariable Long id){
         CidadeDTO cidadeDTO = cidadeService.buscarPorId(id);
         return ResponseEntity.ok(cidadeDTO);
@@ -59,19 +59,15 @@ public class CidadeController {
         return ResponseEntity.created(location).body(cidadeCriada);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{hospedeId}")
     public ResponseEntity<CidadeDTO> atualizar(@PathVariable Long id, @RequestBody CidadeDTO cidadeDTO){
         cidadeDTO = cidadeService.atualizar(id, cidadeDTO);
         return ResponseEntity.ok(cidadeDTO);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{hospedeId}")
     public ResponseEntity<CidadeDTO> deletar(@PathVariable Long id){
         cidadeService.deletar(id);
         return ResponseEntity.noContent().build();
     }
-
-
-
-
 }

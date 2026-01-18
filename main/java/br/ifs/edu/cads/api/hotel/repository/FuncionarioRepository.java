@@ -17,4 +17,8 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> 
     Optional<Funcionario> findByDataDemissao(LocalDate dataDemissao);
 
     Optional<Funcionario> findByDataPromocao(LocalDate dataPromocao);
+
+    boolean existsByCpf(String cpf);
+
+    boolean existsBytelefone(String telefone);
 }

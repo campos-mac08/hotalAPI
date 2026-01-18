@@ -79,7 +79,7 @@ public class Cancelamento {
     @Override
     public String toString() {
         return "Cancelamento{" +
-                "id=" + id +
+                "hospedeId=" + id +
                 ", motivo='" + motivo + '\'' +
                 ", dataCancelamento=" + dataCancelamento +
                 ", reserva=" + reserva +

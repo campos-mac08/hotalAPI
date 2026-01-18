@@ -56,12 +56,11 @@ public class EstadoService {
         Estado estadoAtual = estadoRepository.findById(sigla)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrada: " + sigla));
 
-        Estado estado = fromDTO(estadoDTO);
-        if (estado.getNome() != null && !estado.getNome().isBlank()) {
-            estadoAtual.setNome(estado.getNome());
+        if (estadoDTO.nome() != null && !estadoDTO.nome().isBlank()) {
+            estadoAtual.setNome(estadoDTO.nome());
         }
-        if (estado.getSigla() != null && !estado.getSigla().isBlank()) {
-            estadoAtual.setSigla(estado.getSigla());
+        if (estadoDTO.sigla() != null && !estadoDTO.sigla().isBlank()) {
+            estadoAtual.setSigla(estadoDTO.sigla());
         }
         return toDTO(estadoAtual);
     }

@@ -2,6 +2,7 @@ package br.ifs.edu.cads.api.hotel.dto;
 
 import br.ifs.edu.cads.api.hotel.enumeration.Posicao;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -15,9 +16,9 @@ public record CategoriaQuartoDTO (
 
         int max_hospedes,
 
-        float valorDiaria,
+        BigDecimal valorDiaria,
 
         Posicao posicao,
 
-        List<ComodidadesDTO> comodidades
+        List<Long> comodidadesIds
 ) {}

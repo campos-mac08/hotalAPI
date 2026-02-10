@@ -22,7 +22,7 @@ public class ComodidadesController {
         this.comodidadesService = comodidadesService;
     }
 
-    @GetMapping("/{hospedeId}")
+    @GetMapping("/{id}")
     public ResponseEntity<ComodidadesDTO> buscarPorId(@PathVariable Long id){
         ComodidadesDTO comodidadesDTO = comodidadesService.buscarPorId(id);
         return ResponseEntity.ok(comodidadesDTO);
@@ -40,8 +40,8 @@ public class ComodidadesController {
         return ResponseEntity.ok(comodidadesDTO);
     }
 
-    @Operation(summary = "Criar uma nova cidade", description = "Cria uma nova cidade com os dados fornecidos no corpo da requisição.")
-    @ApiResponse(responseCode = "201", description = "Cidade criada com sucesso")
+    @Operation(summary = "Cadastrar uma nova comodidade", description = "Cadastra uma nova ccomodidade com os dados fornecidos no corpo da requisição.")
+    @ApiResponse(responseCode = "201", description = "Comodidade cadastrada com sucesso")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "400", description = "Requisição inválida. Verifique os dados fornecidos."),
             @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
@@ -53,13 +53,13 @@ public class ComodidadesController {
         return ResponseEntity.created(location).body(comodidadeCriada);
     }
 
-    @PutMapping("/{hospedeId}")
+    @PutMapping("/{id}")
     public ResponseEntity<ComodidadesDTO> atualizar(@PathVariable Long id, @RequestBody ComodidadesDTO comodidadesDTO){
         comodidadesDTO = comodidadesService.atualizar(id, comodidadesDTO);
         return ResponseEntity.ok(comodidadesDTO);
     }
 
-    @DeleteMapping("/{hospedeId}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<ComodidadesDTO> deletar(@PathVariable Long id){
         comodidadesService.deletar(id);
         return ResponseEntity.noContent().build();

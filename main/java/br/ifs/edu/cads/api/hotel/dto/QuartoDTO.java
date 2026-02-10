@@ -10,6 +10,8 @@ public record QuartoDTO (
 
         int andar,
 
+        Long categoriaId,
+
         StatusQuarto status
 ) {
 }

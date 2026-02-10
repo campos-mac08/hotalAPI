@@ -1,10 +1,12 @@
 package br.ifs.edu.cads.api.hotel.service;
 
 import br.ifs.edu.cads.api.hotel.dto.HospedeDTO;
+import br.ifs.edu.cads.api.hotel.report.RelatorioHospedesAtivosDTO;
 import br.ifs.edu.cads.api.hotel.entity.Cidade;
 import br.ifs.edu.cads.api.hotel.entity.Estado;
 import br.ifs.edu.cads.api.hotel.entity.Hospede;
 import br.ifs.edu.cads.api.hotel.entity.Usuario;
+import br.ifs.edu.cads.api.hotel.enumeration.PapelUsuario;
 import br.ifs.edu.cads.api.hotel.exception.RecursoNaoEncontradoException;
 import br.ifs.edu.cads.api.hotel.exception.RegraDeNegocioException;
 import br.ifs.edu.cads.api.hotel.repository.CidadeRepository;
@@ -12,6 +14,11 @@ import br.ifs.edu.cads.api.hotel.repository.EstadoRepository;
 import br.ifs.edu.cads.api.hotel.repository.HospedeRepository;
 import br.ifs.edu.cads.api.hotel.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,6 +28,7 @@ public class HospedeService {
     private final UsuarioRepository usuarioRepository;
     private final CidadeRepository cidadeRepository;
     private final EstadoRepository estadoRepository;
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public HospedeService(HospedeRepository hospedeRepository, UsuarioRepository usuarioRepository, CidadeRepository cidadeRepository, EstadoRepository estadoRepository) {
         this.hospedeRepository = hospedeRepository;
@@ -136,5 +144,38 @@ public class HospedeService {
 
         hospedeRepository.deleteById(id);
     }
+
+    public Page<RelatorioHospedesAtivosDTO> listarHospedesAtivos (String email, String senha, int page, int size){
+        Usuario usuario = autenticar(email, senha);
+
+        if (!usuario.getPapel().equals(PapelUsuario.RECEPCIONISTA) && !usuario.getPapel().equals(PapelUsuario.GERENTE)) {
+            throw new RegraDeNegocioException("Usuário não permitido!");
+        }
+
+        Pageable pageable = criarPageable(page, size);
+
+        return hospedeRepository.listarHospedesAtivos(pageable);
+
+
+    }
+
+    public Usuario autenticar(String email, String senha) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário inválido!"));
+
+        if (!passwordEncoder.matches(senha, usuario.getSenha())) {
+            throw new RegraDeNegocioException("Senha inválida!");
+        }
+        return usuario;
+    }
+
+    public Pageable criarPageable(int page, int size) {
+        return PageRequest.of(
+                page,
+                size
+        );
+    }
+
+
 
 }

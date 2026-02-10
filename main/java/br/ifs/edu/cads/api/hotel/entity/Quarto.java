@@ -1,7 +1,10 @@
 package br.ifs.edu.cads.api.hotel.entity;
 
+import br.ifs.edu.cads.api.hotel.entity.acessories.ReservaQuarto;
 import br.ifs.edu.cads.api.hotel.enumeration.StatusQuarto;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "Quartos")
@@ -17,10 +20,14 @@ public class Quarto {
     @Column(name = "andar")
     private int numAndar;
 
-    @Column(name = "categoria")
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
     private CategoriaQuarto categoria;
 
-    @Column(name = "status")
+    @OneToMany(mappedBy = "quarto", cascade = CascadeType.ALL)
+    private List<ReservaQuarto> reservaQuarto;
+
+    @Enumerated(EnumType.STRING)
     private StatusQuarto status;
 
     public Quarto() {
@@ -89,7 +96,7 @@ public class Quarto {
     @Override
     public String toString() {
         return "Quarto{" +
-                "hospedeId=" + id +
+                "id=" + id +
                 ", numBloco=" + numBloco +
                 ", numAndar=" + numAndar +
                 ", categoria=" + categoria +

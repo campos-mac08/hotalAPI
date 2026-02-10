@@ -1,8 +1,10 @@
 package br.ifs.edu.cads.api.hotel.controller;
 
 import br.ifs.edu.cads.api.hotel.dto.HospedeDTO;
+import br.ifs.edu.cads.api.hotel.report.RelatorioHospedesAtivosDTO;
 import br.ifs.edu.cads.api.hotel.service.HospedeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,6 +36,17 @@ public class HospedeController {
     public ResponseEntity<HospedeDTO> buscarPorUsuarioId(@PathVariable Long usuarioId){
         HospedeDTO hospedeDTO = hospedeService.buscarPorUsuarioId(usuarioId);
         return ResponseEntity.ok(hospedeDTO);
+    }
+
+    @GetMapping("/relatorio/ativos")
+    public Page<RelatorioHospedesAtivosDTO> listarHospedesAtivos(
+            @RequestParam String email,
+            @RequestParam String senha,
+            @RequestParam int page,
+            @RequestParam int size
+    ){
+
+        return hospedeService.listarHospedesAtivos(email, senha, page, size);
     }
 
     @PostMapping

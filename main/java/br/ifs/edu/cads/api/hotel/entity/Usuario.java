@@ -3,6 +3,10 @@ package br.ifs.edu.cads.api.hotel.entity;
 import br.ifs.edu.cads.api.hotel.enumeration.PapelUsuario;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
+
 @Entity
 @Table(name = "Usuarios")
 public class Usuario {
@@ -16,6 +20,9 @@ public class Usuario {
 
     @Column(name = "senha", nullable = false)
     private String senha;
+
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    private List<Cancelamento> cancelamentos;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "funcao", nullable = false)
@@ -91,10 +98,11 @@ public class Usuario {
     @Override
     public String toString() {
         return "Usuario{" +
-                "hospedeId=" + id +
+                "id=" + id +
                 ", email='" + email + '\'' +
                 ", papel=" + papel +
                 ", ativo=" + ativo +
                 '}';
     }
 }
+

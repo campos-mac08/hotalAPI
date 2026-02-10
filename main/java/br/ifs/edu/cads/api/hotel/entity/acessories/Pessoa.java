@@ -1,4 +1,4 @@
-package br.ifs.edu.cads.api.hotel.entity;
+package br.ifs.edu.cads.api.hotel.entity.acessories;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;

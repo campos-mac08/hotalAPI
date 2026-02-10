@@ -2,6 +2,9 @@ package br.ifs.edu.cads.api.hotel.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "Cidades")
 public class Cidade {
@@ -17,7 +20,7 @@ public class Cidade {
     private Estado estado;
 
     @OneToMany(mappedBy = "cidade", fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
-    private Hospede hospede;
+    private List<Hospede> hospedes;
 
     public Cidade() {}
 
@@ -66,9 +69,9 @@ public class Cidade {
     @Override
     public String toString() {
         return "Cidade{" +
-                "hospedeId=" + id +
+                "id=" + id +
                 ", nome='" + nome + '\'' +
-                ", estado=" + estado +
+                ", estado=" + estado.getSigla() +
                 '}';
     }
 }

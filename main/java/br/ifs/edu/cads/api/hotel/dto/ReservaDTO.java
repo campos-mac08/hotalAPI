@@ -16,6 +16,8 @@ public record ReservaDTO (
 
         Long funcionarioId,
 
+        List<Long> convidadosIds,
+
         LocalDate dataInicio,
 
         LocalDate dataFim,

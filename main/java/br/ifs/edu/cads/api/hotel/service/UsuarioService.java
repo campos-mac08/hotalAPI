@@ -7,6 +7,8 @@ import br.ifs.edu.cads.api.hotel.exception.RecursoNaoEncontradoException;
 import br.ifs.edu.cads.api.hotel.exception.RegraDeNegocioException;
 import br.ifs.edu.cads.api.hotel.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -40,7 +42,7 @@ public class UsuarioService {
 
     public List<UsuarioDTO> buscarPorPapel(PapelUsuario papel){
 
-        return usuarioRepository.findByPapel(papel)
+        return usuarioRepository.findAllByPapel(papel)
                 .stream()
                 .map(this::toDTO)
                 .toList();
@@ -57,7 +59,7 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioDTO criar(UsuarioDTO uDTO){
+    public UsuarioDTO cadastrar(UsuarioDTO uDTO){
         if (uDTO.id() != null && usuarioRepository.existsById(uDTO.id())){
             throw new RegraDeNegocioException("Usuário já existe!");
         }
@@ -66,7 +68,10 @@ public class UsuarioService {
             throw new RegraDeNegocioException("E-mail já utilizado!");
         }
 
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
         Usuario u = fromDTO(uDTO);
+        String senhaEcrypt = encoder.encode(u.getSenha());
+        u.setSenha(senhaEcrypt);
         u.setAtivo(true);
         usuarioRepository.save(u);
 
@@ -93,7 +98,9 @@ public class UsuarioService {
         }
 
         if (uDTO.senha() != null && !uDTO.senha().isBlank()) {
-            u.setSenha(uDTO.senha());
+            PasswordEncoder encoder = new BCryptPasswordEncoder();
+            String senhaEcrypt = encoder.encode(uDTO.senha());
+            u.setSenha(senhaEcrypt);
         }
 
         usuarioRepository.save(u);
@@ -109,7 +116,7 @@ public class UsuarioService {
 
             case HOSPEDE -> usuarioRepository.deleteById(id);
 
-            case GERENTE, RECEPCIONISTA -> {
+            case GERENTE -> {
                 if (!u.isAtivo()) {
                     usuarioRepository.deleteById(id);
                 } else {

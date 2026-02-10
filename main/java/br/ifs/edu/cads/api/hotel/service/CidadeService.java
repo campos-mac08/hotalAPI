@@ -56,9 +56,12 @@ public class CidadeService {
     }
     private Cidade fromDTO(CidadeDTO cidadeDTO) {
         Cidade cidade = new Cidade();
-        cidade.setId(cidadeDTO.id());
-        cidade.setNome(cidadeDTO.nome());
-
+        if (cidadeDTO.id() != null) {
+            cidade.setId(cidadeDTO.id());
+        }
+        if (cidadeDTO.nome() != null && !cidadeDTO.nome().isBlank()) {
+            cidade.setNome(cidadeDTO.nome());
+        }
         if (cidadeDTO.sigla() != null) {
             Estado estado = estadoRepository.findById(cidadeDTO.sigla())
                     .orElseThrow(() -> new RecursoNaoEncontradoException("Estado não encontrado com ID: " + cidadeDTO.sigla()));
@@ -72,7 +75,7 @@ public class CidadeService {
         if (cidadeDTO.id() != null && cidadeRepository.existsById(cidadeDTO.id())) {
             throw new RegraDeNegocioException("Id já existe: " + cidadeDTO.id());
         }
-        if (estadoRepository.existsById(cidadeDTO.sigla()) && cidadeRepository.existsByNomeAndSigla(cidadeDTO.nome(), cidadeDTO.sigla())) {
+        if (estadoRepository.existsById(cidadeDTO.sigla()) && cidadeRepository.existsByNomeAndEstadoSigla(cidadeDTO.nome(), cidadeDTO.sigla())) {
             throw new RegraDeNegocioException("Cidade já existe: " + cidadeDTO.nome() + "/" + cidadeDTO.sigla());
         }
 

@@ -1,5 +1,6 @@
 package br.ifs.edu.cads.api.hotel.entity;
 
+import br.ifs.edu.cads.api.hotel.entity.acessories.Pessoa;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -97,7 +98,7 @@ public class Funcionario extends Pessoa {
     public String toString() {
         return "Funcionario{"
                 + super.toString()+
-                "funcionario hospedeId=" + funcId +
+                "id=" + funcId +
                 ", data de admissao=" + dataAdmissao +
                 ", data de demissao=" + dataDemissao +
                 ", data de romocao=" + dataPromocao +

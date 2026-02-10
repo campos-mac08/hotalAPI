@@ -3,6 +3,8 @@ package br.ifs.edu.cads.api.hotel.entity;
 import br.ifs.edu.cads.api.hotel.enumeration.Posicao;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,11 +23,11 @@ public class CategoriaQuarto {
     @Column(name = "maximo_hospedes")
     private int max_hospedes;
 
-    @OneToOne(mappedBy = "categoria", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "categoria", fetch = FetchType.LAZY)
     private List<Quarto> quartos;
 
     @Column(name = "valor_diaria")
-    private float valorDiaria;
+    private BigDecimal valorDiaria;
 
     @Enumerated(EnumType.STRING)
     private Posicao posicao;
@@ -39,7 +41,7 @@ public class CategoriaQuarto {
     public CategoriaQuarto() {
     }
 
-    public CategoriaQuarto(Long id, String nome, String descricao, int max_hospedes, float valorDiaria, Posicao posicao) {
+    public CategoriaQuarto(Long id, String nome, String descricao, int max_hospedes, BigDecimal valorDiaria, Posicao posicao) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
@@ -88,11 +90,11 @@ public class CategoriaQuarto {
         this.quartos = quartos;
     }
 
-    public float getValorDiaria() {
+    public BigDecimal getValorDiaria() {
         return valorDiaria;
     }
 
-    public void setValorDiaria(float valorDiaria) {
+    public void setValorDiaria(BigDecimal valorDiaria) {
         this.valorDiaria = valorDiaria;
     }
 

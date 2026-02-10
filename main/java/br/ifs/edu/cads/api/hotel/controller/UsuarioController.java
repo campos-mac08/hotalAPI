@@ -23,7 +23,7 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @GetMapping("/{hospedeId}")
+    @GetMapping("/{id}")
     public ResponseEntity<UsuarioDTO> buscarPorId(@PathVariable Long id){
         UsuarioDTO uDTO = usuarioService.buscarPorId(id);
         return ResponseEntity.ok(uDTO);
@@ -54,19 +54,19 @@ public class UsuarioController {
             @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     })
     @PostMapping
-    public ResponseEntity<UsuarioDTO> criar(@Valid @RequestBody UsuarioDTO uDTO){
-        UsuarioDTO usuarioCriado = usuarioService.criar(uDTO);
+    public ResponseEntity<UsuarioDTO> cadastrar(@Valid @RequestBody UsuarioDTO uDTO){
+        UsuarioDTO usuarioCriado = usuarioService.cadastrar(uDTO);
         URI location = URI.create("/usuarios/" + usuarioCriado.id());
         return ResponseEntity.created(location).body(usuarioCriado);
     }
 
-    @PutMapping("/{hospedeId}")
+    @PutMapping("/{id}")
     public ResponseEntity<UsuarioDTO> atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioDTO uDTO){
         uDTO = usuarioService.atualizar(id, uDTO);
         return ResponseEntity.ok(uDTO);
     }
 
-    @DeleteMapping("/{hospedeId}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id){
         usuarioService.deletar(id);
         return ResponseEntity.noContent().build();

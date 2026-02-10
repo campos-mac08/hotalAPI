@@ -12,5 +12,5 @@ public interface CidadeRepository extends JpaRepository<Cidade, Long> {
 
     Optional<Cidade> findByEstado(Estado estado);
 
-    boolean existsByNomeAndSigla(String nome, String sigla);
+    boolean existsByNomeAndEstadoSigla(String nome, String sigla);
 }

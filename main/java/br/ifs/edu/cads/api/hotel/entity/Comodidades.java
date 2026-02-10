@@ -62,7 +62,7 @@ public class Comodidades {
     @Override
     public String toString() {
         return "Comodidades{" +
-                "hospedeId=" + id +
+                "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", descricao='" + descricao + '\'' +
                 '}';

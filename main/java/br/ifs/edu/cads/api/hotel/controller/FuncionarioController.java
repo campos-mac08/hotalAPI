@@ -70,7 +70,7 @@ public class FuncionarioController {
         return ResponseEntity.created(location).body(funcionarioCriado);
    }
 
-   @PutMapping("/{id}")
+   @PutMapping("/{id}/promover")
     public ResponseEntity<FuncionarioDTO> promover(@PathVariable Long id){
         FuncionarioDTO fPromovido = funcionarioService.promover(id);
         return ResponseEntity.ok(fPromovido);
@@ -82,7 +82,7 @@ public class FuncionarioController {
         return ResponseEntity.ok(fAtualizado);
    }
 
-   @PutMapping("/{id}")
+   @PutMapping("/{id}/demitir")
     public ResponseEntity<FuncionarioDTO> demitir(@PathVariable Long id){
         FuncionarioDTO fDemitido = funcionarioService.demitir(id);
         return ResponseEntity.ok(fDemitido);

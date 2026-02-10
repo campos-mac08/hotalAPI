@@ -1,6 +1,6 @@
 package br.ifs.edu.cads.api.hotel.dto;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record CancelamentoDTO (
 
@@ -8,8 +8,10 @@ public record CancelamentoDTO (
 
         String motivo,
 
-        LocalDate dataCancelamento,
+        LocalDateTime dataCancelamento,
 
-        Long reservaId
+        Long reservaId,
+
+        Long usuarioId
 
 ) {}
